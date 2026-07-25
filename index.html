@@ -49,6 +49,24 @@
             text-shadow: 0 0 22px #b366ff;
             font-style: italic;
         }
+        .logo-link img {
+            width: 450px;
+            max-width: 100%;
+            display: block;
+            margin: 20px auto;
+            filter: drop-shadow(0 0 12px #b366ff);
+            transition: 0.2s ease;
+            border-radius: 10px;
+        }
+        .logo-link img:hover {
+            filter: drop-shadow(0 0 22px #b366ff);
+        }
+        .wptf-logo {
+            filter: none !important;
+        }
+        .fcc-logo {
+            filter: none !important;
+        }
         .jp-button {
             display: inline-block;
             padding: 6px 18px;
@@ -60,7 +78,7 @@
             box-shadow: 0 0 14px #b366ff;
             font-size: 22px;
             font-weight: 400;
-            margin: 15px 10px 15px 0;
+            margin: 30px auto 10px auto;
             transition: .15s;
             white-space: nowrap;
         }
@@ -108,24 +126,97 @@
   <div class="page-wrapper">
       <div class="content-inner">
           
-          <h1>Jamie’s Pages</h1>
-
-          <h2>Projects</h2>
-          <p>Active web projects and network destinations:</p>
+          <h1>Website Design</h1>
+          <p>I started creating websites in May 2026. So far, this is where I am now...</p>
           
-          <a href="https://giggle-factory.com" class="jp-button">Giggle Factory (House of Laughs)</a>
-          <a href="https://wepaythefreight.com" class="jp-button">We Pay The Freight</a>
-          <a href="https://jamieslaughs.com" class="jp-button">Jamie’s Laughs</a>
+          <p style="
+            font-size:24px;
+            font-style:italic;
+            color:#ffffff;
+            text-shadow:0 0 14px #b366ff;
+            margin-top:10px;
+          ">
+            Offering custom website design for businesses, creators, and personal brands.
+          </p>
 
-          <h2>Rules</h2>
-          <p>Core site construction and development standards across all network domains.</p>
+          <p style="
+            font-size:20px;
+            font-style:italic;
+            color:#d1a3ff;
+            text-shadow:0 0 12px #b366ff;
+            margin-top:6px;
+          ">
+            (AFFORDABLE: Nellyi.com — Complete website including 1 year hosting the .com name, she owns it all. $300)
+          </p>
 
-          <h2>Philosophy</h2>
-          <p>Design principles and simple, fast-loading architecture.</p>
+          <h2>My Live Websites</h2>
+
+          <!-- FCC LOGO -->
+          <a class="logo-link" href="https://free-casino-chips.com">
+            <img class="fcc-logo" src="https://free-casino-chips.com/images/logotransparent.png" alt="Free-Casino-Chips.com">
+          </a>
+
+          <!-- NELLYI.COM BANNER -->
+          <div style="text-align:center; margin-top:30px;">
+            <a href="https://nellyi.com" style="
+              font-size:32px;
+              font-style:italic;
+              color:#ffffff;
+              text-shadow:0 0 18px #b366ff;
+              text-decoration:none;
+              display:block;
+              margin-bottom:12px;
+            ">
+              nellyi.com
+            </a>
+            <a class="logo-link" href="https://nellyi.com">
+              <img src="/images/banner.jpg" alt="Nellyi.com Banner" style="width:450px; max-width:100%; border-radius:10px;">
+            </a>
+          </div>
+
+          <br><br>
+
+          <h2>Projects Under Construction</h2>
+
+          <!-- WPTF -->
+          <a class="logo-link" href="https://wepaythefreight.com">
+            <img class="wptf-logo" src="https://wepaythefreight.com/images/WPTF-logo.png" alt="WePayTheFreight.com">
+          </a>
+
+          <!-- GIGGLE FACTORY / HOUSE OF LAUGHS -->
+          <a class="logo-link" href="https://giggle-factory.com/">
+            <img src="/images/laughs-logo.png" alt="House of Laughs">
+          </a>
+
+          <!-- CONCERT ROOM -->
+          <a class="logo-link" href="https://wepaythefreight.com/music/concerts/">
+            <img src="/images/concerts-logo2.png" alt="Concert Room">
+          </a>
+
+          <!-- CONTACT BUTTON -->
+          <div style="text-align:center;">
+            <a href="mailto:jamie@jamiespages.com?subject=Contact%20Jamie" class="jp-button">
+              contact jamie: jamie@jamiespages.com
+            </a>
+          </div>
+
+          <!-- PAGE VIEW COUNTER -->
+          <div id="viewCounter" style="font-size: 18px; color: gold; margin-top: 10px; text-align: center; width: 100%;"></div>
+          <script>
+            const pageKey = "jp_pageviews_" + window.location.pathname;
+            let views = localStorage.getItem(pageKey);
+            if (!views) {
+              views = 1;
+            } else {
+              views = parseInt(views) + 1;
+            }
+            localStorage.setItem(pageKey, views);
+            document.getElementById("viewCounter").innerText = "Views: " + views;
+          </script>
 
           <!-- TIMESTAMP -->
           <div id="page-updated" style="text-align:center;color:#888;margin-top:20px;">
-              last updated: July 24, 2026 — 8:17 PM MDT
+              last updated: July 24, 2026 — 8:22 PM MDT
           </div>
 
       </div> <!-- end content-inner -->
