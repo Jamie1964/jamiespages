@@ -53,7 +53,7 @@
             width: 450px;
             max-width: 100%;
             display: block;
-            margin: 20px auto;
+            margin: 20px auto 10px auto;
             filter: drop-shadow(0 0 12px #b366ff);
             transition: 0.2s ease;
             border-radius: 10px;
@@ -66,6 +66,16 @@
         }
         .fcc-logo {
             filter: none !important;
+        }
+        .site-block {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .site-desc {
+            font-size: 18px;
+            color: #ccc;
+            margin-top: 6px;
+            margin-bottom: 8px;
         }
         .jp-button {
             display: inline-block;
@@ -151,13 +161,17 @@
 
           <h2>My Live Websites</h2>
 
-          <!-- FCC LOGO -->
-          <a class="logo-link" href="https://free-casino-chips.com">
-            <img class="fcc-logo" src="https://free-casino-chips.com/images/logotransparent.png" alt="Free-Casino-Chips.com">
-          </a>
+          <!-- FREE CASINO CHIPS -->
+          <div class="site-block">
+            <a class="logo-link" href="https://free-casino-chips.com">
+              <img class="fcc-logo" src="https://free-casino-chips.com/images/logotransparent.png" alt="Free-Casino-Chips.com">
+            </a>
+            <p class="site-desc">A resource hub and directory for casino promotions, bonus codes, and free chip offers.</p>
+            <a href="https://free-casino-chips.com">Visit free-casino-chips.com</a>
+          </div>
 
-          <!-- NELLYI.COM BANNER -->
-          <div style="text-align:center; margin-top:30px;">
+          <!-- NELLYI.COM -->
+          <div class="site-block">
             <a href="https://nellyi.com" style="
               font-size:32px;
               font-style:italic;
@@ -170,28 +184,42 @@
               nellyi.com
             </a>
             <a class="logo-link" href="https://nellyi.com">
-              <img src="/images/banner.jpg" alt="Nellyi.com Banner" style="width:450px; max-width:100%; border-radius:10px;">
+              <img src="/images/banner.jpg" alt="Nellyi.com Banner">
             </a>
+            <p class="site-desc">A custom personal website and portfolio built for creator Nelly Ihsayabok.</p>
+            <a href="https://nellyi.com">Visit nellyi.com</a>
           </div>
 
-          <br><br>
+          <br>
 
           <h2>Projects Under Construction</h2>
 
-          <!-- WPTF -->
-          <a class="logo-link" href="https://wepaythefreight.com">
-            <img class="wptf-logo" src="https://wepaythefreight.com/images/WPTF-logo.png" alt="WePayTheFreight.com">
-          </a>
+          <!-- WE PAY THE FREIGHT -->
+          <div class="site-block">
+            <a class="logo-link" href="https://wepaythefreight.com">
+              <img class="wptf-logo" src="https://wepaythefreight.com/images/WPTF-logo.png" alt="WePayTheFreight.com">
+            </a>
+            <p class="site-desc">An archive directory dedicated to concert media, audio recordings, and tour history.</p>
+            <a href="https://wepaythefreight.com">Visit wepaythefreight.com</a>
+          </div>
 
-          <!-- GIGGLE FACTORY / HOUSE OF LAUGHS -->
-          <a class="logo-link" href="https://giggle-factory.com/">
-            <img src="/images/laughs-logo.png" alt="House of Laughs">
-          </a>
+          <!-- GIGGLE FACTORY -->
+          <div class="site-block">
+            <a class="logo-link" href="https://giggle-factory.com/">
+              <img src="/images/giggle-factory-logo.png" alt="giggle-factory.com">
+            </a>
+            <p class="site-desc">A collection of comedy, dad jokes, and continuous entertainment.</p>
+            <a href="https://giggle-factory.com/">Visit giggle-factory.com</a>
+          </div>
 
           <!-- CONCERT ROOM -->
-          <a class="logo-link" href="https://wepaythefreight.com/music/concerts/">
-            <img src="/images/concerts-logo2.png" alt="Concert Room">
-          </a>
+          <div class="site-block">
+            <a class="logo-link" href="https://wepaythefreight.com/music/concerts/">
+              <img src="/images/concerts-logo2.png" alt="Concert Room">
+            </a>
+            <p class="site-desc">A media player and room showcase for live show recordings and concert sets.</p>
+            <a href="https://wepaythefreight.com/music/concerts/">Visit Concert Room</a>
+          </div>
 
           <!-- CONTACT BUTTON -->
           <div style="text-align:center;">
@@ -200,23 +228,9 @@
             </a>
           </div>
 
-          <!-- PAGE VIEW COUNTER -->
-          <div id="viewCounter" style="font-size: 18px; color: gold; margin-top: 10px; text-align: center; width: 100%;"></div>
-          <script>
-            const pageKey = "jp_pageviews_" + window.location.pathname;
-            let views = localStorage.getItem(pageKey);
-            if (!views) {
-              views = 1;
-            } else {
-              views = parseInt(views) + 1;
-            }
-            localStorage.setItem(pageKey, views);
-            document.getElementById("viewCounter").innerText = "Views: " + views;
-          </script>
-
           <!-- TIMESTAMP -->
           <div id="page-updated" style="text-align:center;color:#888;margin-top:20px;">
-              last updated: July 24, 2026 — 8:29 PM MDT
+              last updated: July 24, 2026 — 8:38 PM MDT
           </div>
 
       </div> <!-- end content-inner -->
