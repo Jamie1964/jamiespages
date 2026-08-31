@@ -1,4 +1,5 @@
-<!-- JP.com/index.html -->
+<!-- jamiespages.com/index.html -->
+<!-- August 31, 2026 — 8:42 AM MDT -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -211,7 +212,7 @@
           <!-- GIGGLE FACTORY -->
           <div class="site-block">
             <a class="logo-link" href="https://giggle-factory.com/">
-              <img src="https://jamiespages.com/images/giggle-factory-logo.png" alt="giggle-factory.com">
+              <img src="https://giggle-factory.com/images/giggle-factory-logo.jpg" alt="giggle-factory.com">
             </a>
             <p class="site-desc">A collection of stand up comedy, dad jokes, and continuous entertainment.</p>
             <a href="https://giggle-factory.com/">Visit giggle-factory.com</a>
@@ -220,10 +221,10 @@
           <!-- CONCERT ROOM -->
           <div class="site-block">
             <a class="logo-link" href="https://jamiestunes.com">
-              <img src="http://jamiestunes.com/images/jamiestunes-logo.png" alt="jamiestunes">
+              <img src="https://jamiestunes.com/images/jamiestunes-logo.png" alt="jamiestunes">
             </a>
             <p class="site-desc">A showcase for live show recordings and concert sets.</p>
-            <a href="https://wepaythefreight.com/music/concerts/">Visit jamiestunes</a>
+            <a href="https://jamiestunes.com">Visit jamiestunes.com</a>
           </div>
 
           <!-- CONTACT BUTTON -->
@@ -235,7 +236,7 @@
 
           <!-- TIMESTAMP -->
           <div id="page-updated" style="text-align:center;color:#888;margin-top:20px;">
-              last updated: August 20, 2026 — 2:38 PM MDT
+              last updated: August 31, 2026 — 8:42 AM MDT
           </div>
 
       </div> <!-- end content-inner -->
@@ -258,14 +259,14 @@
       views = views ? parseInt(views) + 1 : 1;
       localStorage.setItem(counterKey, views);
 
-      document.getElementById("viewCounter").innerText = "Views: " + views;
+      const viewCounterEl = document.getElementById("viewCounter");
+      if(viewCounterEl) {
+          viewCounterEl.innerText = "Views: " + views;
+      }
     })
     .catch(err => console.error("Footer failed to load:", err));
 </script>
 
-
-
-
 </body>
 </html>
-<!-- end of JP.com/index.html -->
+<!-- end of jamiespages.com/index.html -->
