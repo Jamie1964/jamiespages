@@ -1,0 +1,406 @@
+<!-- https://jamiespages.com/admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jamie's Network Admin | Multi-Site Control Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+</head>
+
+<body style="margin:0;background:#0d0d0d;color:#fff;font-family:Arial,Helvetica,sans-serif;display:flex;min-height:100vh;">
+
+<!-- LEFT SIDEBAR -->
+<aside style="width:270px;background:#111;border-right:2px solid #222;padding:20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;">
+    <div>
+        <h1 style="color:#66ccff;font-size:24px;margin:0 0 6px;text-shadow:0 0 10px rgba(102,204,255,0.4);">
+            Network Admin
+        </h1>
+        <p style="color:#888;font-size:13px;margin:0 0 22px;line-height:1.4;">
+            Static Multi-Site Control Panel<br>GitHub + Cloudflare Pages
+        </p>
+
+        <div style="color:#66ccff;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">
+            Select Website
+        </div>
+        <div id="siteNav" style="display:flex;flex-direction:column;gap:8px;margin-bottom:25px;"></div>
+
+        <div style="color:#66ccff;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">
+            Quick Dashboards
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+            <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer"
+               style="display:block;background:#181818;color:#ddd;padding:10px 12px;border-radius:8px;border:1px solid #2a2a2a;text-decoration:none;font-size:14px;">
+                Cloudflare Pages Dash ↗
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+               style="display:block;background:#181818;color:#ddd;padding:10px 12px;border-radius:8px;border:1px solid #2a2a2a;text-decoration:none;font-size:14px;">
+                GitHub Repositories ↗
+            </a>
+            <a href="https://free-casino-chips.com/cheatsheet/cheatsheet.html" target="_blank" rel="noopener noreferrer"
+               style="display:block;background:#181818;color:#66ccff;padding:10px 12px;border-radius:8px;border:1px solid #2a2a2a;text-decoration:none;font-size:14px;font-weight:bold;">
+                FCC Daily Cheatsheet ↗
+            </a>
+        </div>
+    </div>
+
+    <div style="border-top:1px solid #222;padding-top:14px;margin-top:20px;font-size:12px;color:#666;">
+        <div>Jamie1964 Network</div>
+        <div id="liveClock" style="color:#888;margin-top:4px;"></div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main style="flex:1;margin-left:270px;padding:25px 30px;box-sizing:border-box;max-width:1300px;">
+
+    <!-- TOP BAR -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:15px;background:#141414;padding:20px 24px;border-radius:12px;border:2px solid #66ccff;box-shadow:0 0 16px rgba(102,204,255,0.25);margin-bottom:25px;">
+        <div>
+            <h2 id="activeSiteTitle" style="color:#66ccff;font-size:28px;margin:0 0 4px;">All Websites</h2>
+            <div id="activeSiteMeta" style="color:#aaa;font-size:14px;">Monitoring all 6 domains in your static network</div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" onclick="checkAllPages()"
+                    style="background:#66ccff;color:#000;font-weight:900;border:none;padding:12px 20px;border-radius:8px;font-size:15px;cursor:pointer;box-shadow:0 0 12px rgba(102,204,255,0.5);">
+                Run Live Page Check
+            </button>
+            <button type="button" onclick="openSelectedLive()"
+                    style="background:#1e1e1e;color:#66ccff;font-weight:bold;border:1px solid #66ccff;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer;">
+                Open Site ↗
+            </button>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div style="display:flex;flex-wrap:wrap;gap:18px;margin-bottom:25px;">
+        <div style="flex:1;min-width:180px;background:#141414;padding:18px;border-radius:10px;border:1px solid #222;">
+            <div style="color:#888;font-size:13px;margin-bottom:6px;">Tracked Pages</div>
+            <div id="statTotal" style="color:#66ccff;font-size:30px;font-weight:bold;">0</div>
+        </div>
+        <div style="flex:1;min-width:180px;background:#141414;padding:18px;border-radius:10px;border:1px solid #222;">
+            <div style="color:#888;font-size:13px;margin-bottom:6px;">Online (200 OK)</div>
+            <div id="statOnline" style="color:#4ade80;font-size:30px;font-weight:bold;">—</div>
+        </div>
+        <div style="flex:1;min-width:180px;background:#141414;padding:18px;border-radius:10px;border:1px solid #222;">
+            <div style="color:#888;font-size:13px;margin-bottom:6px;">Errors / Missing</div>
+            <div id="statErrors" style="color:#f87171;font-size:30px;font-weight:bold;">—</div>
+        </div>
+        <div style="flex:1;min-width:180px;background:#141414;padding:18px;border-radius:10px;border:1px solid #222;">
+            <div style="color:#888;font-size:13px;margin-bottom:6px;">Missing "Last Updated"</div>
+            <div id="statNoStamp" style="color:#fbbf24;font-size:30px;font-weight:bold;">—</div>
+        </div>
+    </div>
+
+    <!-- QUICK TOOLS ROW -->
+    <div style="display:flex;flex-wrap:wrap;gap:20px;margin-bottom:25px;">
+
+        <!-- TIMESTAMP GENERATOR -->
+        <div style="flex:1;min-width:300px;background:#141414;padding:20px;border-radius:10px;border:1px solid #222;">
+            <h3 style="color:#66ccff;font-size:18px;margin:0 0 10px;">Current MST Timestamp Stamp</h3>
+            <p style="color:#999;font-size:13px;margin:0 0 12px;">Click to copy ready-to-paste HTML for the bottom of any updated page:</p>
+            <div id="stampPreview" style="background:#0d0d0d;border:1px solid #2a2a2a;padding:10px;border-radius:6px;font-family:monospace;font-size:12px;color:#ccc;margin-bottom:10px;word-break:break-all;"></div>
+            <button type="button" onclick="copyStamp()"
+                    style="background:#1e1e1e;color:#66ccff;border:1px solid #66ccff;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:13px;">
+                Copy Timestamp HTML
+            </button>
+            <span id="copyConfirm" style="color:#4ade80;font-size:13px;margin-left:10px;"></span>
+        </div>
+
+        <!-- ADD PAGE TO TRACKER -->
+        <div style="flex:1;min-width:300px;background:#141414;padding:20px;border-radius:10px;border:1px solid #222;">
+            <h3 style="color:#66ccff;font-size:18px;margin:0 0 10px;">Add Page URL to Monitor</h3>
+            <p style="color:#999;font-size:13px;margin:0 0 12px;">Add any full URL (saved locally in this browser):</p>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <select id="newPageSite" style="background:#0d0d0d;color:#fff;border:1px solid #333;padding:9px;border-radius:6px;font-size:13px;">
+                    <option value="fcc">free-casino-chips.com</option>
+                    <option value="tunes">jamiestunes.com</option>
+                    <option value="giggle">giggle-factory.com</option>
+                    <option value="pages">jamiespages.com</option>
+                    <option value="freight">wepaythefreight.com</option>
+                    <option value="nelly">nellyi.com</option>
+                </select>
+                <input id="newPageUrl" type="text" placeholder="https://free-casino-chips.com/newpage.html"
+                       style="flex:1;background:#0d0d0d;color:#fff;border:1px solid #333;padding:9px;border-radius:6px;font-size:13px;">
+            </div>
+            <button type="button" onclick="addCustomPage()"
+                    style="background:#66ccff;color:#000;border:none;padding:8px 16px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:13px;">
+                + Add URL
+            </button>
+            <button type="button" onclick="resetPages()"
+                    style="background:transparent;color:#888;border:1px solid #333;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:12px;margin-left:8px;">
+                Reset Defaults
+            </button>
+        </div>
+
+    </div>
+
+    <!-- PAGES STATUS TABLE -->
+    <div style="background:#141414;padding:20px;border-radius:12px;border:1px solid #222;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="color:#66ccff;font-size:20px;margin:0;">Monitored Pages &amp; Live Audit</h3>
+            <input id="searchBox" type="text" oninput="renderTable()" placeholder="Filter pages..."
+                   style="background:#0d0d0d;color:#fff;border:1px solid #333;padding:8px 12px;border-radius:6px;font-size:14px;width:220px;">
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:14px;">
+                <thead>
+                    <tr style="border-bottom:2px solid #2a2a2a;color:#66ccff;text-align:left;">
+                        <th style="padding:10px;">Site</th>
+                        <th style="padding:10px;">Page URL</th>
+                        <th style="padding:10px;">Status</th>
+                        <th style="padding:10px;">Speed</th>
+                        <th style="padding:10px;">Last Updated Stamp</th>
+                        <th style="padding:10px;text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="pagesTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script>
+const SITES = {
+    all:     { name: "All Websites", domain: "https://jamiespages.com", desc: "Monitoring all 6 static domains across your portfolio" },
+    fcc:     { name: "Free Casino Chips", domain: "https://free-casino-chips.com", desc: "Sweepstakes casino directory, reviews & daily cheatsheet" },
+    tunes:   { name: "Jamie's Tunes", domain: "https://jamiestunes.com", desc: "Full-length live concerts & music performance archive" },
+    giggle:  { name: "Giggle Factory", domain: "https://giggle-factory.com", desc: "Stand-up comedy directory & categorized dad jokes" },
+    pages:   { name: "Jamie's Pages", domain: "https://jamiespages.com", desc: "Creator hub & main portfolio index" },
+    freight: { name: "We Pay The Freight", domain: "https://wepaythefreight.com", desc: "Product & freight affiliate portal" },
+    nelly:   { name: "Nelly I", domain: "https://nellyi.com", desc: "Custom creator portfolio & photo galleries" }
+};
+
+const DEFAULT_PAGES = [
+    { site: "fcc", url: "https://free-casino-chips.com/index.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/games.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/poker.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/cheatsheet/cheatsheet.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/promocodes.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/clubspoker.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/clubwptgold.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/wowvegas.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/coinsback.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/babacasino.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/sidebar.html" },
+    { site: "fcc", url: "https://free-casino-chips.com/footer.html" },
+    { site: "tunes", url: "https://jamiestunes.com/index.html" },
+    { site: "tunes", url: "https://jamiestunes.com/concerts/george-strait-live-2021.html" },
+    { site: "giggle", url: "https://giggle-factory.com/index.html" },
+    { site: "pages", url: "https://jamiespages.com/index.html" },
+    { site: "freight", url: "https://wepaythefreight.com/index.html" },
+    { site: "nelly", url: "https://nellyi.com/index.html" }
+];
+
+let activeSite = "all";
+let monitoredPages = JSON.parse(localStorage.getItem("jamie_admin_pages") || "null") || DEFAULT_PAGES;
+let auditResults = {};
+
+function savePages() {
+    localStorage.setItem("jamie_admin_pages", JSON.stringify(monitoredPages));
+}
+
+function renderSidebar() {
+    const nav = document.getElementById("siteNav");
+    nav.innerHTML = "";
+    Object.keys(SITES).forEach(key => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = activeSite === key;
+        btn.textContent = SITES[key].name;
+        btn.style.cssText = `
+            text-align:left;padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;
+            font-weight:${isActive ? "bold" : "normal"};
+            background:${isActive ? "#66ccff" : "#181818"};
+            color:${isActive ? "#000" : "#fff"};
+            border:1px solid ${isActive ? "#66ccff" : "#2a2a2a"};
+            box-shadow:${isActive ? "0 0 10px rgba(102,204,255,0.4)" : "none"};
+        `;
+        btn.onclick = () => {
+            activeSite = key;
+            document.getElementById("activeSiteTitle").textContent = SITES[key].name;
+            document.getElementById("activeSiteMeta").textContent = SITES[key].desc;
+            if (key !== "all") document.getElementById("newPageSite").value = key;
+            renderSidebar();
+            renderTable();
+        };
+        nav.appendChild(btn);
+    });
+}
+
+function getFilteredPages() {
+    const q = document.getElementById("searchBox").value.toLowerCase().trim();
+    return monitoredPages.filter(p => {
+        const matchSite = activeSite === "all" || p.site === activeSite;
+        const matchQuery = !q || p.url.toLowerCase().includes(q) || SITES[p.site].name.toLowerCase().includes(q);
+        return matchSite && matchQuery;
+    });
+}
+
+function renderTable() {
+    const tbody = document.getElementById("pagesTableBody");
+    const list = getFilteredPages();
+    tbody.innerHTML = "";
+
+    let onlineCount = 0;
+    let errorCount = 0;
+    let noStampCount = 0;
+
+    list.forEach((item, idx) => {
+        const res = auditResults[item.url];
+        if (res) {
+            if (res.ok) onlineCount++;
+            else errorCount++;
+            if (res.ok && !res.stamp) noStampCount++;
+        }
+
+        const statusHtml = !res
+            ? `<span style="color:#888;">Not checked</span>`
+            : res.ok
+                ? `<span style="color:#4ade80;font-weight:bold;">● ${res.status} OK</span>`
+                : `<span style="color:#f87171;font-weight:bold;">✖ ${res.status}</span>`;
+
+        const speedHtml = res && res.ms ? `${res.ms} ms` : "—";
+        const stampHtml = !res
+            ? "—"
+            : res.stamp
+                ? `<span style="color:#ddd;">${res.stamp}</span>`
+                : `<span style="color:#fbbf24;">None found</span>`;
+
+        const tr = document.createElement("tr");
+        tr.style.borderBottom = "1px solid #222";
+        tr.innerHTML = `
+            <td style="padding:10px;color:#66ccff;font-weight:bold;white-space:nowrap;">${SITES[item.site].name}</td>
+            <td style="padding:10px;word-break:break-all;">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:none;">
+                    ${item.url.replace("https://", "")}
+                </a>
+            </td>
+            <td style="padding:10px;white-space:nowrap;">${statusHtml}</td>
+            <td style="padding:10px;color:#999;white-space:nowrap;">${speedHtml}</td>
+            <td style="padding:10px;font-size:13px;">${stampHtml}</td>
+            <td style="padding:10px;text-align:right;white-space:nowrap;">
+                <button type="button" onclick="checkSinglePage('${item.url}')"
+                        style="background:#1e1e1e;color:#66ccff;border:1px solid #333;padding:5px 10px;border-radius:5px;cursor:pointer;font-size:12px;margin-right:4px;">
+                    Ping
+                </button>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                   style="display:inline-block;background:#66ccff;color:#000;font-weight:bold;padding:5px 10px;border-radius:5px;text-decoration:none;font-size:12px;margin-right:4px;">
+                    Open
+                </a>
+                <button type="button" onclick="removePage('${item.url}')"
+                        style="background:transparent;color:#f87171;border:1px solid #333;padding:5px 8px;border-radius:5px;cursor:pointer;font-size:12px;">
+                    ×
+                </button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    document.getElementById("statTotal").textContent = list.length;
+    document.getElementById("statOnline").textContent = Object.keys(auditResults).length ? onlineCount : "—";
+    document.getElementById("statErrors").textContent = Object.keys(auditResults).length ? errorCount : "—";
+    document.getElementById("statNoStamp").textContent = Object.keys(auditResults).length ? noStampCount : "—";
+}
+
+async function checkSinglePage(url) {
+    const start = performance.now();
+    try {
+        const response = await fetch(url, { cache: "no-store" });
+        const ms = Math.round(performance.now() - start);
+        const text = await response.text();
+        const match = text.match(/Last Updated:\s*([^<\n]+)/i);
+        auditResults[url] = {
+            ok: response.ok,
+            status: response.status,
+            ms: ms,
+            stamp: match ? match[1].trim() : ""
+        };
+    } catch (e) {
+        auditResults[url] = {
+            ok: false,
+            status: "CORS / Offline",
+            ms: null,
+            stamp: ""
+        };
+    }
+    renderTable();
+}
+
+async function checkAllPages() {
+    const list = getFilteredPages();
+    for (const item of list) {
+        await checkSinglePage(item.url);
+    }
+}
+
+function addCustomPage() {
+    const site = document.getElementById("newPageSite").value;
+    let url = document.getElementById("newPageUrl").value.trim();
+    if (!url) return;
+    if (!url.startsWith("http")) url = "https://" + url;
+    url = url.replace("://www.", "://");
+    if (!monitoredPages.some(p => p.url === url)) {
+        monitoredPages.push({ site, url });
+        savePages();
+        renderTable();
+    }
+    document.getElementById("newPageUrl").value = "";
+}
+
+function removePage(url) {
+    monitoredPages = monitoredPages.filter(p => p.url !== url);
+    savePages();
+    renderTable();
+}
+
+function resetPages() {
+    monitoredPages = [...DEFAULT_PAGES];
+    auditResults = {};
+    savePages();
+    renderTable();
+}
+
+function openSelectedLive() {
+    window.open(SITES[activeSite].domain, "_blank", "noopener,noreferrer");
+}
+
+function updateClockAndStamp() {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("en-US", {
+        timeZone: "America/Denver",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+    const timeStr = now.toLocaleTimeString("en-US", {
+        timeZone: "America/Denver",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+    });
+    const fullStamp = `${dateStr} at ${timeStr} MST`;
+    document.getElementById("liveClock").textContent = fullStamp;
+    document.getElementById("stampPreview").textContent =
+        `<div style="text-align:center;color:#888;font-size:14px;margin-bottom:20px;">Last Updated: ${fullStamp}</div>`;
+}
+
+function copyStamp() {
+    const code = document.getElementById("stampPreview").textContent;
+    navigator.clipboard.writeText(code).then(() => {
+        const el = document.getElementById("copyConfirm");
+        el.textContent = "Copied!";
+        setTimeout(() => { el.textContent = ""; }, 2000);
+    });
+}
+
+renderSidebar();
+renderTable();
+updateClockAndStamp();
+setInterval(updateClockAndStamp, 15000);
+</script>
+
+</body>
+</html>
