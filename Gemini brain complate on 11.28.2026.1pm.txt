@@ -1,0 +1,37 @@
+# MASTER BRAIN — Jamie's Web Portfolio & Projects (Updated Nov 28, 2026)
+
+## 1. Identity, Location & Workstation Setup
+- **Creator:** Jamie (`Jamie1964`) — Colorado (Mountain Time Zone / MST).
+- **Workstation:** Windows desktop PC connected via wired Ethernet + external USB Wi-Fi dongle (for browser geolocation checks), installed VPN kept closed/unused during verification, Chrome configured to allow multiple simultaneous pop-up tabs.
+
+## 2. Complete Domain & Repository Portfolio
+- **jamiespages.com** — Creator hub & network index (`index.html`), plus the **Multi-Site Traffic & Stats Admin Dashboard** at `https://jamiespages.com/admin` (`admin.html`).
+- **free-casino-chips.com** — Sweepstakes casino directory, review pages (`wowvegas.html`, `coinsback.html`, `babacasino.html`, `clubwptgold.html`, `clubspoker.html`, `poker.html`, `games.html`, `promocodes.html`), and bulk **"Open All"** daily launcher (`https://free-casino-chips.com/cheatsheet/cheatsheet.html` with custom-sequenced JSON directory).
+  - *Link Rule:* Index page links ONLY to internal review pages (e.g., `https://free-casino-chips.com/coinsback`); external casino referral links belong ONLY on the individual casino review pages.
+- **jamiestunes.com** — Full-length live concert streams & archives (AC/DC, Amy Winehouse, Bee Gees, Bruce Springsteen, Dire Straits, George Strait, Lanie Gardner, Ed Sheeran, ABBA tributes) located directly inside `/concerts/` (NO root `/music/` folder; e.g., `https://jamiestunes.com/concerts/george-strait-live-2021.html`).
+  - *Theme:* Seamless dark black (`#121212` and `#0d0d0d`) borderless layout with gold (`#ffd700`) and dodger blue (`#1e90ff`) accents.
+- **giggle-factory.com** — Stand-up comedy directory (Ali Wong, Al Saddiq, etc.) and categorized dad joke collections (animals, food & drinks, puns, work).
+  - *Theme:* Light blue (`#e8f3ff`) background with dark blue typography.
+  - *Related Domains:* `jamieslaughs.com` (owned/parked, no content) and `jamies-laughs.com` (previously held a redirect to `giggle-factory.com`).
+- **wepaythefreight.com** — Product & freight affiliate portal.
+- **nellyi.com** — Custom personal website & photo portfolio (`beauty.html`, `fashion.html`, `gallery.html`, `glam.html`, `lifestyle.html`, `swimsuit.html`) built for creator Nelly Ihsayabok (`jamiespages.com` is the creator).
+
+## 3. Strict Coding & Architecture Rules (Enforced Across All Sites)
+- **Hosting:** Static HTML files hosted via **GitHub + Cloudflare Pages**.
+- **Zero Workers:** Never use Cloudflare Workers for sites or page counters.
+- **Self-Contained Files:** Complete HTML files with inline/internal CSS only (no external `.css` files).
+- **Line 1 Comment:** Top line of every file must be a domain-prefixed path comment (e.g., `<!-- https://jamiespages.com/admin.html -->`).
+- **Hard Absolute Non-www URLs:** Always use full `https://domain.com/...` links omitting `www`.
+- **Dynamic Shared Components:** Use `fetch()` loaders for shared headers, top-edge sidebars (positioned at the top edge of the viewport alongside the header), and footers.
+- **No Feedback Forms:** Never put feedback forms on any page.
+- **Timestamps:** Updated pages include centered Colorado Mountain Time (`MST`) `Last Updated:` stamps.
+
+## 4. Completed Today (Nov 28, 2026)
+- **Deployed `https://jamiespages.com/admin` (`admin.html`):** Built and launched the dark neon-purple (`#0d0d0d` + `#b366ff`) **Multi-Site Analytics Admin** dashboard covering all 6 live websites with site filters, date-range selector (`Today`, `Last 7 Days`, `Last 30 Days`, `All Time`), Top 10 & All Pages tables, and a live Colorado MST clock.
+- **Added GoatCounter Feed Connector:** Built the local configuration bar into `admin.html` (`Your GoatCounter code`, `Optional API Read Token`, `Save & Connect Feed`, and `Copy Footer Tracker Script`) so all 6 static sites can feed real visitor & page-view counts into one dashboard without Workers.
+
+## 5. Next Steps After Nap
+1. **Create Free GoatCounter Account:** Open `https://www.goatcounter.com` from `/admin` and register a free site code (e.g., `jamiespages`).
+2. **Connect `/admin`:** Paste that code into `https://jamiespages.com/admin` and click **Save & Connect Feed**.
+3. **Add Multi-Domain Tracker to `footer.html`:** Add the 3-line multi-domain tracker snippet to `footer.html` across all repos (`free-casino-chips.com/footer.html`, `jamiestunes.com/footer.html`, `giggle-factory.com/footer.html`, etc.) so hits from every domain record their domain name and don't collide on `/index.html`.
+4. **Expand Tracked Pages:** Add any additional concert pages, casino review pages, or Nelly galleries to the baseline list in `admin.html`.
