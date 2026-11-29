@@ -1,5 +1,5 @@
-<!-- jamiespages.com/index.html -->
-<!-- November 29, 2026 — 2:12 AM MST -->
+<!-- https://jamiespages.com/index.html -->
+<!-- November 29, 2026 — 3:31 AM MST -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -102,7 +102,7 @@
 </head>
 <body>
 
-  <!-- SIDEBAR (FETCHED FROM ONE FILE) -->
+  <!-- SIDEBAR (FETCHED BY LOADER.JS) -->
   <div id="sidebar" style="
     width:260px;
     background:#111;
@@ -116,15 +116,6 @@
     box-shadow:0 0 20px #000;
     z-index:9999;
   "></div>
-
-  <script>
-    fetch("https://jamiespages.com/sidebar.html")
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById("sidebar").innerHTML = data;
-      })
-      .catch(error => console.error("Error loading sidebar:", error));
-  </script>
 
   <!-- TOP BANNER -->
   <div style="background:#111;text-align:center;padding:0;">
@@ -234,33 +225,14 @@
 
           <!-- TIMESTAMP -->
           <div id="page-updated" style="text-align:center;color:#888;margin-top:20px;">
-              last updated: November 29, 2026 — 2:12 AM MST
+              last updated: November 29, 2026 — 3:31 AM MST
           </div>
 
       </div> <!-- end content-inner -->
   </div> <!-- end page-wrapper -->
 
-<div id="footer"></div>
-
-<script>
-  fetch('https://jamiespages.com/footer.html')
-    .then(r => r.text())
-    .then(html => {
-      const footerEl = document.getElementById('footer');
-      footerEl.innerHTML = html;
-
-      // Re-execute any script tags inside footer.html (e.g., GoatCounter)
-      footerEl.querySelectorAll('script').forEach(oldScript => {
-        const newScript = document.createElement('script');
-        Array.from(oldScript.attributes).forEach(attr => {
-          newScript.setAttribute(attr.name, attr.value);
-        });
-        newScript.textContent = oldScript.textContent;
-        oldScript.parentNode.replaceChild(newScript, oldScript);
-      });
-    })
-    .catch(err => console.error("Footer failed to load:", err));
-</script>
+  <div id="footer"></div>
+  <script src="https://jamiespages.com/loader.js"></script>
 
 </body>
 </html>
