@@ -1,4 +1,4 @@
-<!-- https://jamiespages.com/admin.html -->
+<!-- jamiespages.com/admin.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -151,7 +151,7 @@
                 <span>Cloudflare Web Analytics</span>
                 <span>↗</span>
             </a>
-            <a href="https://www.goatcounter.com" target="_blank" rel="noopener noreferrer" class="btn-dark" style="justify-content:space-between;">
+            <a href="https://jamiespages.goatcounter.com" target="_blank" rel="noopener noreferrer" class="btn-dark" style="justify-content:space-between;">
                 <span>GoatCounter Dashboard</span>
                 <span>↗</span>
             </a>
@@ -183,12 +183,7 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-            <select id="dateRangeSelect" onchange="refreshStats()" class="input-dark">
-                <option value="today">Today</option>
-                <option value="7d" selected>Last 7 Days</option>
-                <option value="30d">Last 30 Days</option>
-                <option value="all">All Time</option>
-            </select>
+            <span id="feedStatusBadge" style="font-size:12px;font-weight:700;color:#4ade80;"></span>
             <button type="button" onclick="refreshStats()" class="btn-purple">
                 Refresh Stats
             </button>
@@ -198,13 +193,13 @@
     <!-- KPI STAT CARDS -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:18px;margin-bottom:26px;">
         <div class="kpi-card">
-            <div style="font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;">Total Visitors</div>
+            <div style="font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;">Site-Wide Total Hits</div>
             <div id="kpiVisitors" style="font-size:34px;font-weight:900;color:#d896ff;margin:8px 0 4px;">0</div>
-            <div id="kpiVisitorsNote" style="font-size:12px;color:#6b7280;">Unique sessions</div>
+            <div id="kpiVisitorsNote" style="font-size:12px;color:#6b7280;">All GoatCounter hits</div>
         </div>
 
         <div class="kpi-card">
-            <div style="font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;">Total Page Views</div>
+            <div style="font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;">Tracked Page Views</div>
             <div id="kpiViews" style="font-size:34px;font-weight:900;color:#66ccff;margin:8px 0 4px;">0</div>
             <div id="kpiViewsNote" style="font-size:12px;color:#6b7280;">Across tracked pages</div>
         </div>
@@ -212,13 +207,13 @@
         <div class="kpi-card">
             <div style="font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;">Top Performing Site</div>
             <div id="kpiTopSite" style="font-size:20px;font-weight:900;color:#4ade80;margin:12px 0 6px;">—</div>
-            <div id="kpiTopSiteViews" style="font-size:12px;color:#6b7280;">Connect feed below</div>
+            <div id="kpiTopSiteViews" style="font-size:12px;color:#6b7280;">Waiting for hits</div>
         </div>
 
         <div class="kpi-card">
             <div style="font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;">Top Single Page</div>
             <div id="kpiTopPage" style="font-size:18px;font-weight:900;color:#fbbf24;margin:12px 0 6px;word-break:break-all;">—</div>
-            <div id="kpiTopPageViews" style="font-size:12px;color:#6b7280;">Connect feed below</div>
+            <div id="kpiTopPageViews" style="font-size:12px;color:#6b7280;">Waiting for hits</div>
         </div>
     </div>
 
@@ -259,7 +254,6 @@
                         <tr style="border-bottom:1px solid #333;color:#888;text-align:left;font-size:11px;text-transform:uppercase;">
                             <th style="padding:10px 8px;">Site</th>
                             <th style="padding:10px 8px;">Page</th>
-                            <th style="padding:10px 8px;text-align:right;">Visitors</th>
                             <th style="padding:10px 8px;text-align:right;">Views</th>
                         </tr>
                     </thead>
@@ -270,22 +264,25 @@
 
     </div>
 
-    <!-- REAL MULTI-SITE TRACKER CONNECTION (GOATCOUNTER API) -->
-    <div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:22px;">
+    <!-- REAL MULTI-SITE TRACKER CONNECTION (GOATCOUNTER PUBLIC COUNTER FEED) -->
+    <div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:22px;margin-bottom:22px;">
         <h2 style="margin:0 0 6px;font-size:18px;color:#fbbf24;">Connect Real Multi-Site Visitor Feed (Zero Workers)</h2>
         <p style="margin:0 0 14px;font-size:13px;color:#aaa;line-height:1.5;">
-            Because static HTML pages cannot share <code>localStorage</code> across domains, connect a free <strong>GoatCounter</strong> site code below to pull real visitor totals across all 6 websites automatically. Paste the 1-line tracker script into each site's <code>footer.html</code> once, and every page view across every domain shows up here live.
+            Connected directly to GoatCounter's CORS-enabled counter feed. Paste the multi-domain tracker snippet below into each site's <code>footer.html</code> so every domain logs its own hostname automatically.
         </p>
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
             <input id="gcCodeInput" type="text" placeholder="Your GoatCounter code (e.g. jamiespages)" class="input-dark" style="min-width:250px;">
-            <input id="gcTokenInput" type="password" placeholder="Optional API Read Token (if stats are private)" class="input-dark" style="min-width:280px;">
             <button type="button" onclick="saveTrackerConfig()" class="btn-purple">Save &amp; Connect Feed</button>
-            <button type="button" onclick="copyTrackerSnippet()" class="btn-dark">Copy Footer Tracker Script</button>
+            <button type="button" onclick="copyTrackerSnippet()" class="btn-dark">Copy Multi-Domain Footer Script</button>
             <span id="trackerMsg" style="font-size:13px;color:#4ade80;font-weight:700;"></span>
         </div>
 
-        <div id="snippetBox" style="background:#080808;border:1px solid #262626;border-radius:8px;padding:12px;font-family:monospace;font-size:12px;color:#cbd5e1;word-break:break-all;"></div>
+        <pre id="snippetBox" style="margin:0;background:#080808;border:1px solid #262626;border-radius:8px;padding:12px;font-family:monospace;font-size:12px;color:#cbd5e1;white-space:pre-wrap;word-break:break-all;"></pre>
+    </div>
+
+    <div style="text-align:center;font-size:12px;color:#777;padding-bottom:10px;">
+        Last Updated: November 29, 2026 — 3:02 AM MST
     </div>
 
 </main>
@@ -301,29 +298,49 @@ const SITES = {
     nelly:   { name: "nellyi.com", domain: "nellyi.com" }
 };
 
-// Baseline page inventory across your 6 sites (populated with real counts once GoatCounter feed connects)
 const BASELINE_PAGES = [
-    { site: "fcc", path: "/index.html", visitors: 0, views: 0 },
-    { site: "fcc", path: "/cheatsheet/cheatsheet.html", visitors: 0, views: 0 },
-    { site: "fcc", path: "/promocodes.html", visitors: 0, views: 0 },
-    { site: "fcc", path: "/clubwptgold.html", visitors: 0, views: 0 },
-    { site: "fcc", path: "/clubspoker.html", visitors: 0, views: 0 },
-    { site: "fcc", path: "/wowvegas.html", visitors: 0, views: 0 },
-    { site: "fcc", path: "/coinsback.html", visitors: 0, views: 0 },
-    { site: "fcc", path: "/babacasino.html", visitors: 0, views: 0 },
-    { site: "fcc", path: "/poker.html", visitors: 0, views: 0 },
-    { site: "fcc", path: "/games.html", visitors: 0, views: 0 },
-    { site: "tunes", path: "/index.html", visitors: 0, views: 0 },
-    { site: "tunes", path: "/concerts/george-strait-live-2021.html", visitors: 0, views: 0 },
-    { site: "giggle", path: "/index.html", visitors: 0, views: 0 },
-    { site: "pages", path: "/index.html", visitors: 0, views: 0 },
-    { site: "freight", path: "/index.html", visitors: 0, views: 0 },
-    { site: "nelly", path: "/index.html", visitors: 0, views: 0 }
+    { site: "pages",   path: "/index.html", views: 0 },
+    { site: "fcc",     path: "/index.html", views: 0 },
+    { site: "fcc",     path: "/cheatsheet/cheatsheet.html", views: 0 },
+    { site: "fcc",     path: "/promocodes.html", views: 0 },
+    { site: "fcc",     path: "/clubwptgold.html", views: 0 },
+    { site: "fcc",     path: "/clubspoker.html", views: 0 },
+    { site: "fcc",     path: "/wowvegas.html", views: 0 },
+    { site: "fcc",     path: "/coinsback.html", views: 0 },
+    { site: "fcc",     path: "/babacasino.html", views: 0 },
+    { site: "fcc",     path: "/poker.html", views: 0 },
+    { site: "fcc",     path: "/games.html", views: 0 },
+    { site: "tunes",   path: "/index.html", views: 0 },
+    { site: "tunes",   path: "/concerts/george-strait-live-2021.html", views: 0 },
+    { site: "giggle",  path: "/index.html", views: 0 },
+    { site: "freight", path: "/index.html", views: 0 },
+    { site: "nelly",   path: "/index.html", views: 0 }
 ];
 
 let activeFilter = "all";
-let liveStats = [...BASELINE_PAGES];
-let gcConfig = JSON.parse(localStorage.getItem("jp_gc_stats_cfg") || '{"code":"","token":""}');
+let siteWideTotal = 0;
+let liveStats = BASELINE_PAGES.map(item => ({ ...item }));
+let gcConfig = JSON.parse(localStorage.getItem("jp_gc_stats_cfg") || '{"code":"jamiespages"}');
+if (!gcConfig.code) gcConfig.code = "jamiespages";
+
+function parseGoatCount(raw) {
+    if (typeof raw === "number") return raw;
+    if (!raw) return 0;
+    const cleaned = String(raw).replace(/[^0-9]/g, "");
+    return cleaned ? parseInt(cleaned, 10) : 0;
+}
+
+async function fetchCounterPath(code, pathStr) {
+    try {
+        const url = `https://${code}.goatcounter.com/counter/${encodeURIComponent(pathStr)}.json`;
+        const res = await fetch(url);
+        if (!res.ok) return 0;
+        const data = await res.json();
+        return parseGoatCount(data.count);
+    } catch (e) {
+        return 0;
+    }
+}
 
 function renderSidebar() {
     const nav = document.getElementById("siteFilterNav");
@@ -351,49 +368,42 @@ function getFilteredStats() {
 
 function renderDashboard() {
     const rows = getFilteredStats();
-    const totalVisitors = rows.reduce((sum, r) => sum + r.visitors, 0);
-    const totalViews = rows.reduce((sum, r) => sum + r.views, 0);
+    const trackedViews = rows.reduce((sum, r) => sum + r.views, 0);
 
-    document.getElementById("kpiVisitors").textContent = totalVisitors.toLocaleString();
-    document.getElementById("kpiViews").textContent = totalViews.toLocaleString();
+    document.getElementById("kpiVisitors").textContent =
+        (activeFilter === "all" ? Math.max(siteWideTotal, trackedViews) : trackedViews).toLocaleString();
+    document.getElementById("kpiViews").textContent = trackedViews.toLocaleString();
 
-    // Top site calculation
     const siteTotals = {};
     ["fcc", "tunes", "giggle", "pages", "freight", "nelly"].forEach(k => {
         const siteRows = liveStats.filter(r => r.site === k);
-        siteTotals[k] = {
-            visitors: siteRows.reduce((s, r) => s + r.visitors, 0),
-            views: siteRows.reduce((s, r) => s + r.views, 0)
-        };
+        siteTotals[k] = siteRows.reduce((s, r) => s + r.views, 0);
     });
 
-    const sortedSites = Object.keys(siteTotals).sort((a, b) => siteTotals[b].views - siteTotals[a].views);
+    const sortedSites = Object.keys(siteTotals).sort((a, b) => siteTotals[b] - siteTotals[a]);
     const bestSiteKey = sortedSites[0];
     document.getElementById("kpiTopSite").textContent = SITES[bestSiteKey].name;
-    document.getElementById("kpiTopSiteViews").textContent = `${siteTotals[bestSiteKey].views.toLocaleString()} views`;
+    document.getElementById("kpiTopSiteViews").textContent = `${siteTotals[bestSiteKey].toLocaleString()} views`;
 
-    // Top page calculation
     const sortedPages = [...rows].sort((a, b) => b.views - a.views);
     if (sortedPages.length > 0) {
         document.getElementById("kpiTopPage").textContent = sortedPages[0].path;
         document.getElementById("kpiTopPageViews").textContent = `${SITES[sortedPages[0].site].name} • ${sortedPages[0].views.toLocaleString()} views`;
     }
 
-    // Site breakdown cards
     const grid = document.getElementById("siteBreakdownGrid");
     grid.innerHTML = "";
-    const maxViews = Math.max(1, ...Object.values(siteTotals).map(v => v.views));
-    ["fcc", "tunes", "giggle", "pages", "freight", "nelly"].forEach(k => {
-        const st = siteTotals[k];
-        const pct = Math.round((st.views / maxViews) * 100);
+    const maxViews = Math.max(1, ...Object.values(siteTotals));
+    ["pages", "fcc", "tunes", "giggle", "freight", "nelly"].forEach(k => {
+        const views = siteTotals[k];
+        const pct = Math.round((views / maxViews) * 100);
         const card = document.createElement("div");
         card.style.cssText = "background:#0d0d0d;border:1px solid #262626;border-radius:10px;padding:14px;";
         card.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <strong style="color:#fff;font-size:14px;">${SITES[k].name}</strong>
-                <span style="color:#d896ff;font-weight:800;font-size:13px;">${st.views.toLocaleString()} views</span>
+                <span style="color:#d896ff;font-weight:800;font-size:13px;">${views.toLocaleString()} views</span>
             </div>
-            <div style="font-size:12px;color:#888;">${st.visitors.toLocaleString()} unique visitors</div>
             <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
         `;
         grid.appendChild(card);
@@ -431,7 +441,6 @@ function renderTables() {
         tr.innerHTML = `
             <td style="padding:9px 8px;color:#aaa;font-size:12px;">${SITES[r.site].name}</td>
             <td style="padding:9px 8px;font-family:monospace;font-size:12px;color:#fff;">${r.path}</td>
-            <td style="padding:9px 8px;text-align:right;color:#d896ff;">${r.visitors.toLocaleString()}</td>
             <td style="padding:9px 8px;text-align:right;font-weight:700;color:#66ccff;">${r.views.toLocaleString()}</td>
         `;
         allBody.appendChild(tr);
@@ -439,61 +448,62 @@ function renderTables() {
 }
 
 function updateSnippetPreview() {
-    const code = gcConfig.code || "YOUR_CODE";
+    const code = gcConfig.code || "jamiespages";
     document.getElementById("snippetBox").textContent =
-        `<script data-goatcounter="https://${code}.goatcounter.com/count" async src="//gc.zgo.at/count.js"><\/script>`;
+`<script>
+  window.goatcounter = {
+    path: function(p) { return window.location.hostname + p; }
+  };
+<\/script>
+<script data-goatcounter="https://${code}.goatcounter.com/count" async src="//gc.zgo.at/count.js"><\/script>`;
 }
 
 function saveTrackerConfig() {
-    gcConfig.code = document.getElementById("gcCodeInput").value.trim();
-    gcConfig.token = document.getElementById("gcTokenInput").value.trim();
+    gcConfig.code = document.getElementById("gcCodeInput").value.trim() || "jamiespages";
     localStorage.setItem("jp_gc_stats_cfg", JSON.stringify(gcConfig));
     updateSnippetPreview();
-    showMsg("Tracker config saved!");
+    showMsg("Feed saved!");
     refreshStats();
 }
 
 function copyTrackerSnippet() {
     const snippet = document.getElementById("snippetBox").textContent;
-    navigator.clipboard.writeText(snippet).then(() => showMsg("Tracker script copied!"));
+    navigator.clipboard.writeText(snippet).then(() => showMsg("Multi-domain footer script copied!"));
 }
 
 function showMsg(txt) {
     const el = document.getElementById("trackerMsg");
     el.textContent = txt;
-    setTimeout(() => { if (el.textContent === txt) el.textContent = ""; }, 3000);
+    setTimeout(() => { if (el.textContent === txt) el.textContent = ""; }, 3500);
 }
 
 async function refreshStats() {
-    if (!gcConfig.code) {
-        renderDashboard();
-        return;
-    }
-    showMsg("Fetching live stats...");
-    try {
-        const headers = gcConfig.token ? { "Authorization": `Bearer ${gcConfig.token}` } : {};
-        const res = await fetch(`https://${gcConfig.code}.goatcounter.com/api/v0/stats/hits`, { headers });
-        if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.hits)) {
-                liveStats = data.hits.map(h => {
-                    const matchedKey = Object.keys(SITES).find(k => k !== "all" && (h.path || "").includes(SITES[k].domain)) || "fcc";
-                    return {
-                        site: matchedKey,
-                        path: h.path || "/",
-                        visitors: h.count_unique || h.count || 0,
-                        views: h.count || 0
-                    };
-                });
-                showMsg("Live stats updated!");
-            }
-        } else {
-            showMsg("Feed ready — paste script into footer.html to start logging visits");
+    const code = gcConfig.code || "jamiespages";
+    const badge = document.getElementById("feedStatusBadge");
+    badge.textContent = "Syncing...";
+    showMsg("Fetching live counts...");
+
+    siteWideTotal = await fetchCounterPath(code, "TOTAL");
+
+    const updated = await Promise.all(BASELINE_PAGES.map(async (item) => {
+        const domain = SITES[item.site].domain;
+        const domainPrefixed = `${domain}${item.path}`;
+        let count = await fetchCounterPath(code, domainPrefixed);
+
+        // Fallback for jamiespages.com before domain prefixing was added
+        if (count === 0 && item.site === "pages" && item.path === "/index.html") {
+            const plainIndex = await fetchCounterPath(code, "/index.html");
+            const plainRoot = await fetchCounterPath(code, "/");
+            count = Math.max(plainIndex, plainRoot);
         }
-    } catch (e) {
-        showMsg("Saved locally — waiting for first hits");
-    }
+
+        return { ...item, views: count };
+    }));
+
+    liveStats = updated;
     renderDashboard();
+    badge.textContent = `Live • ${code}.goatcounter.com`;
+    showMsg("Live stats updated!");
 }
 
 function updateClock() {
@@ -503,13 +513,13 @@ function updateClock() {
     document.getElementById("liveClock").textContent = `${d} • ${t} MST`;
 }
 
-document.getElementById("gcCodeInput").value = gcConfig.code || "";
-document.getElementById("gcTokenInput").value = gcConfig.token || "";
+document.getElementById("gcCodeInput").value = gcConfig.code;
 updateSnippetPreview();
 renderSidebar();
 renderDashboard();
 updateClock();
 setInterval(updateClock, 15000);
+refreshStats();
 </script>
 
 </body>
