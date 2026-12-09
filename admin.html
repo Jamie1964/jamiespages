@@ -700,6 +700,11 @@
             candidates.add(`${item.site}/admin`);
             candidates.add(`www.${item.site}/admin`);
           }
+          if (normPath.endsWith('.html')) {
+            const noHtml = normPath.slice(0, -5);
+            candidates.add(`${item.site}${noHtml}`);
+            candidates.add(`www.${item.site}${noHtml}`);
+          }
 
           let totalForPage = 0;
           for (const candidate of candidates) {
