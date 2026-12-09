@@ -268,13 +268,13 @@
     <div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:22px;margin-bottom:22px;">
         <h2 style="margin:0 0 6px;font-size:18px;color:#fbbf24;">Connect Real Multi-Site Visitor Feed (Zero Workers)</h2>
         <p style="margin:0 0 14px;font-size:13px;color:#aaa;line-height:1.5;">
-            Connected directly to GoatCounter's CORS-enabled counter feed. Paste the multi-domain tracker snippet below into each site's <code>footer.html</code> so every domain logs its own hostname automatically.
+            Connected directly to GoatCounter's CORS-enabled counter feed. Paste the multi-domain tracker snippet below into each site's page bottom so every domain logs its own hostname automatically.
         </p>
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
             <input id="gcCodeInput" type="text" placeholder="Your GoatCounter code (e.g. jamiespages)" class="input-dark" style="min-width:250px;">
             <button type="button" onclick="saveTrackerConfig()" class="btn-purple">Save &amp; Connect Feed</button>
-            <button type="button" onclick="copyTrackerSnippet()" class="btn-dark">Copy Multi-Domain Footer Script</button>
+            <button type="button" onclick="copyTrackerSnippet()" class="btn-dark">Copy Multi-Domain Script</button>
             <span id="trackerMsg" style="font-size:13px;color:#4ade80;font-weight:700;"></span>
         </div>
 
@@ -282,7 +282,7 @@
     </div>
 
     <div style="text-align:center;font-size:12px;color:#777;padding-bottom:10px;">
-        Last Updated: November 29, 2026 — 8:43 PM MST
+        Last Updated: December 8, 2026 — 5:04 PM MST
     </div>
 
 </main>
@@ -528,7 +528,7 @@ function saveTrackerConfig() {
 
 function copyTrackerSnippet() {
     const snippet = document.getElementById("snippetBox").textContent;
-    navigator.clipboard.writeText(snippet).then(() => showMsg("Multi-domain footer script copied!"));
+    navigator.clipboard.writeText(snippet).then(() => showMsg("Multi-domain script copied!"));
 }
 
 function showMsg(txt) {
@@ -552,13 +552,7 @@ async function refreshStats() {
 
         if (item.path === "/index.html") {
             const domainRoot = await fetchCounterPath(code, `${domain}/`);
-            count += domainRoot;
-
-            if (item.site === "pages") {
-                const plainIndex = await fetchCounterPath(code, "/index.html");
-                const plainRoot = await fetchCounterPath(code, "/");
-                count += plainIndex + plainRoot;
-            }
+            count = Math.max(count, domainRoot);
         }
 
         return { ...item, views: count };
