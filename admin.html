@@ -437,7 +437,7 @@
       <div class="ext-links">
         <a class="ext-link" href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare Web Analytics <span>↗</span></a>
         <a class="ext-link" href="https://jamiespages.goatcounter.com" target="_blank" rel="noopener">GoatCounter Dashboard <span>↗</span></a>
-        <a class="ext-link" href="https://jamiespages.com/index.html" target="_blank" rel="noopener">Jamie's Pages Home <span>↗</span></a>
+        <a class="ext-link" href="https://jamiespages.com" target="_blank" rel="noopener">Jamie's Pages Home <span>↗</span></a>
       </div>
     </div>
 
@@ -518,10 +518,15 @@
     </section>
 
     <section class="panel">
-      <h2>Connect Real Multi-Site Visitor Feed (Zero Workers)</h2>
+      <h2>Custom Path Lookup &amp; Multi-Site Feed</h2>
       <p style="color: #aaaaaa; font-size: 0.95rem;">
-        Connected directly to GoatCounter's CORS-enabled counter feed. Paste the multi-domain tracker snippet below into each site's page bottom so every domain logs its own hostname automatically.
+        Test any exact GoatCounter path (e.g. <code>jamiestunes.com/index.html</code> or <code>jamiestunes.com/</code>) or copy the multi-domain tracker snippet below.
       </p>
+      <div class="feed-controls">
+        <input type="text" class="search-input" id="customPathInput" placeholder="e.g. jamiestunes.com/concerts/" style="width: 300px;" />
+        <button class="btn-purple" id="checkPathBtn">Check Exact Path</button>
+        <span id="customPathResult" style="color: #66ccff; font-weight: 700; align-self: center;"></span>
+      </div>
       <div class="feed-controls">
         <input type="text" class="search-input" id="gcCodeInput" value="jamiespages" aria-label="GoatCounter Site Code" />
         <button class="btn-purple" id="saveFeedBtn">Save &amp; Connect Feed</button>
@@ -609,6 +614,7 @@
       { site: 'free-casino-chips.com', path: '/vegasway.html' },
       { site: 'free-casino-chips.com', path: '/winbonanza.html' },
       { site: 'jamiestunes.com', path: '/index.html' },
+      { site: 'jamiestunes.com', path: '/concerts/index.html' },
       { site: 'jamiestunes.com', path: '/concerts/george-strait-live-2021.html' },
       { site: 'giggle-factory.com', path: '/index.html' },
       { site: 'wepaythefreight.com', path: '/index.html' },
@@ -656,6 +662,32 @@
       return p.startsWith('/') ? p : '/' + p;
     }
 
+    function buildCandidates(site, normPath) {
+      const candidates = new Set();
+      const hosts = [site, `www.${site}`];
+      const pathVariants = new Set([normPath]);
+
+      // Cloudflare Pages strips .html or serves trailing slash for index.html
+      if (normPath.endsWith('.html')) {
+        const stripped = normPath.slice(0, -5);
+        if (stripped === '/index') {
+          pathVariants.add('/');
+          pathVariants.add('');
+        } else {
+          pathVariants.add(stripped);
+          pathVariants.add(stripped + '/');
+        }
+      }
+
+      hosts.forEach(h => {
+        pathVariants.forEach(pv => {
+          candidates.add(`${h}${pv}`);
+        });
+      });
+
+      return Array.from(candidates);
+    }
+
     async function fetchPageCount(gcBase, fullPath) {
       try {
         const res = await fetch(`${gcBase}/counter/${encodeURIComponent(fullPath)}.json`, { cache: 'no-store' });
@@ -684,32 +716,13 @@
         siteTotalHits = 0;
       }
 
-      // Fetch counts for all known pages across all 6 domains in parallel
+      // Fetch counts for all known pages across all 6 domains in parallel (including extensionless Cloudflare Pretty URLs)
       const results = await Promise.all(
         KNOWN_PAGES.map(async (item) => {
           const normPath = normalizePath(item.path);
-          const candidates = new Set([
-            `${item.site}${normPath}`,
-            `www.${item.site}${normPath}`
-          ]);
-          if (normPath === '/index.html') {
-            candidates.add(`${item.site}/`);
-            candidates.add(`www.${item.site}/`);
-          }
-          if (normPath === '/admin.html') {
-            candidates.add(`${item.site}/admin`);
-            candidates.add(`www.${item.site}/admin`);
-          }
-          if (normPath.endsWith('.html')) {
-            const noHtml = normPath.slice(0, -5);
-            candidates.add(`${item.site}${noHtml}`);
-            candidates.add(`www.${item.site}${noHtml}`);
-          }
-
-          let totalForPage = 0;
-          for (const candidate of candidates) {
-            totalForPage += await fetchPageCount(gcBase, candidate);
-          }
+          const candidates = buildCandidates(item.site, normPath);
+          const counts = await Promise.all(candidates.map(c => fetchPageCount(gcBase, c)));
+          const totalForPage = counts.reduce((sum, n) => sum + n, 0);
 
           return {
             site: item.site,
@@ -741,12 +754,10 @@
         ? pageRecords
         : pageRecords.filter(r => r.site === activeSite);
 
-      // Update Hero Title
       document.getElementById('heroTitle').textContent = activeSite === 'all'
         ? 'All Websites — Live Traffic Overview'
         : `${activeSite} — Live Traffic Overview`;
 
-      // Calculate domain totals
       const domainTotals = {};
       DOMAINS.forEach(d => domainTotals[d] = 0);
       pageRecords.forEach(r => {
@@ -761,7 +772,6 @@
         : trackedSum.toLocaleString();
       document.getElementById('kpiTrackedViews').textContent = trackedSum.toLocaleString();
 
-      // Top Performing Site
       let topSite = DOMAINS[0];
       let topSiteViews = -1;
       DOMAINS.forEach(d => {
@@ -773,7 +783,6 @@
       document.getElementById('kpiTopSite').textContent = topSite;
       document.getElementById('kpiTopSiteSub').textContent = `${topSiteViews.toLocaleString()} views`;
 
-      // Top Single Page
       const sortedFiltered = [...filtered].sort((a, b) => b.views - a.views);
       const topPage = sortedFiltered[0];
       if (topPage) {
@@ -781,7 +790,6 @@
         document.getElementById('kpiTopPageSub').textContent = `${topPage.site} • ${topPage.views.toLocaleString()} views`;
       }
 
-      // Render Traffic Breakdown by Website
       const maxDomainViews = Math.max(...Object.values(domainTotals), 1);
       const domainListEl = document.getElementById('domainList');
       domainListEl.innerHTML = '';
@@ -803,7 +811,6 @@
         domainListEl.appendChild(row);
       });
 
-      // Render Top 10 Pages
       const top10Body = document.getElementById('top10Body');
       top10Body.innerHTML = '';
       sortedFiltered.slice(0, 10).forEach((item, idx) => {
@@ -854,7 +861,6 @@
       document.getElementById('coClock').textContent = str.replace(', ', ' • ');
     }
 
-    // Event Listeners
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -872,6 +878,16 @@
     });
 
     document.getElementById('refreshBtn').addEventListener('click', fetchAllStats);
+
+    document.getElementById('checkPathBtn').addEventListener('click', async () => {
+      const raw = document.getElementById('customPathInput').value.trim();
+      const out = document.getElementById('customPathResult');
+      if (!raw) return;
+      out.textContent = 'Checking...';
+      const gcBase = `https://${getGcCode()}.goatcounter.com`;
+      const count = await fetchPageCount(gcBase, raw);
+      out.textContent = `${raw} → ${count} views`;
+    });
 
     document.getElementById('saveFeedBtn').addEventListener('click', () => {
       const val = document.getElementById('gcCodeInput').value.trim();
@@ -891,7 +907,6 @@
       });
     });
 
-    // Initialize
     updateColoradoClock();
     setInterval(updateColoradoClock, 15000);
     updateSnippetDisplay();
