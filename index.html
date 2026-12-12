@@ -1,5 +1,5 @@
 <!-- https://jamiespages.com/index.html -->
-<!-- December 8, 2026 — 6:16 PM MST -->
+<!-- December 12, 2026 — 12:10 PM MST -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -225,7 +225,7 @@
 
           <!-- TIMESTAMP -->
           <div id="page-updated" style="text-align:center;color:#888;margin-top:20px;">
-              last updated: December 8, 2026 — 6:16 PM MST
+              last updated: December 12, 2026 — 12:10 PM MST
           </div>
 
       </div> <!-- end content-inner -->
@@ -236,12 +236,24 @@
 
   <!-- Multi-Domain GoatCounter Tracker -->
   <script>
-    window.goatcounter = {
-      no_onload: true,
-      path: function(p) { return window.location.hostname.replace(/^www\./, '') + p; }
-    };
+    if (!window.__jpGoatLoaded) {
+      window.__jpGoatLoaded = true;
+      window.goatcounter = {
+        no_onload: true,
+        path: function(p) { return window.location.hostname.replace(/^www\./, '') + p; }
+      };
+      var gcScript = document.createElement('script');
+      gcScript.setAttribute('data-goatcounter', 'https://jamiespages.goatcounter.com/count');
+      gcScript.async = true;
+      gcScript.src = '//gc.zgo.at/count.js';
+      gcScript.onload = function() {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count();
+        }
+      };
+      document.body.appendChild(gcScript);
+    }
   </script>
-  <script data-goatcounter="https://jamiespages.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count(); }"></script>
 
 </body>
 </html>
